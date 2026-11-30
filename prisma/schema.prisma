@@ -1,0 +1,40 @@
+
+generator client {
+  provider = "prisma-client-py"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Chat {
+  id          Int      @id @default(autoincrement())
+  created_at  DateTime @default(now())
+  named       String? 
+  summary     String?
+  messages    Message[]
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  chat_id     Int
+  content     String
+  created_at  DateTime @default(now())
+  role        String
+  chat        Chat     @relation(fields: [chat_id], references: [id])
+}
+
+model Note {
+  id          Int      @id @default(autoincrement())
+  created_at  DateTime @default(now())
+  title       String
+  content     String
+  context_tags Tags[]
+}
+
+model Tags {
+  id          Int      @id @default(autoincrement())
+  created_at  DateTime @default(now())
+  name        String   @unique
+}
