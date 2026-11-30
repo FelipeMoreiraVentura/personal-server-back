@@ -1,1 +1,15 @@
-mine
+
+# Servidor Minecraft
+mine/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Variáveis de ambiente
+.env
+
+# Prisma
+# Mantenha os arquivos de configuração e schema versionados
